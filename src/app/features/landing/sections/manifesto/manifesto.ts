@@ -10,6 +10,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { MaskedLineComponent } from '../../../../shared/masked-line/masked-line';
+import { TeamVideos } from '../team-videos/team-videos';
 
 interface Stat {
   value: (string);
@@ -20,7 +21,7 @@ interface Stat {
 @Component({
   selector: 'app-manifesto',
   standalone: true,
-  imports: [MaskedLineComponent,],
+  imports: [MaskedLineComponent, TeamVideos],
   templateUrl: './manifesto.html',
 })
 export class Manifesto implements AfterViewInit, OnDestroy {

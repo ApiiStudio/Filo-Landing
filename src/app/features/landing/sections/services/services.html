@@ -1,50 +1,54 @@
 <section id="servicios" class="relative px-5 py-16 md:px-10 md:py-24" data-testid="services-section">
 
-  <!-- PROBLEMA -->
-  <div class="mb-20 grid grid-cols-1 gap-8 md:mb-28 md:grid-cols-12" data-reveal>
-    <p class="text-xs font-bold uppercase tracking-[0.4em] text-[#C6FF00] md:col-span-3">Problema</p>
-    <div class="md:col-span-9">
-      <ul class="space-y-4">
-        @for (p of problems; track p) {
-          <li class="flex gap-4 border-b border-white/15 pb-4 text-base text-neutral-300 md:text-xl">
-            <span class="mt-2 inline-block h-2 w-2 shrink-0 bg-[#C6FF00]"></span>
-            {{ p }}
-          </li>
-        }
-      </ul>
-      <p class="mt-6 max-w-2xl text-sm text-neutral-400 md:text-base">
-        Pueden ser señales de que tu negocio creció, y ahora necesitás que tu marca lo acompañe.
-      </p>
-    </div>
+  <!-- 1. PROBLEMA + MÉTODO -->
+  <p class="mb-8 text-xs font-bold uppercase tracking-[0.4em] text-[#C6FF00]">Servicios</p>
+
+  <div class="space-y-4 font-display text-2xl font-extrabold uppercase leading-[1.05] tracking-tighter md:text-6xl" data-reveal>
+    <p>Sabés lo que vale lo que ofrecés, pero <span class="text-[#C6FF00]">seguís discutiendo precio.</span></p>
+    <p class="text-white/60">Tu comunicación suma piezas, pero no responde a una idea clara.</p>
   </div>
 
-  <!-- OFERTA MAIN -->
-  <p class="mb-4 text-xs font-bold uppercase tracking-[0.4em] text-[#C6FF00]">Oferta main</p>
-  <h2 class="font-display text-[clamp(2.1rem,7vw,6rem)] font-extrabold uppercase leading-[0.92] tracking-tighter">
-    <app-masked-line>Tu negocio creció.</app-masked-line>
-    <app-masked-line [delay]="0.12"><span class="text-stroke-lime">Es hora de que tu comunicación esté a la altura.</span></app-masked-line>
-  </h2>
+  <p class="mt-8 max-w-3xl text-base text-neutral-300 md:text-xl" data-reveal>
+    Y si querés atraer otro perfil de cliente, crecer o llevar tu marca a otro nivel,
+    <span class="font-bold text-[#C6FF00] underline decoration-2 underline-offset-4">improvisar ya no alcanza.</span>
+  </p>
 
-  <div class="mt-10 max-w-3xl space-y-3 text-base text-neutral-300 md:text-xl" data-reveal>
-    <p>Sabés lo que vale lo que ofrecés, pero terminás discutiendo precio.</p>
-    <p>Tu comunicación suma piezas, pero le falta una idea que las conecte.</p>
-    <p class="font-bold text-[#C6FF00] underline decoration-2 underline-offset-4">Es momento de darle dirección.</p>
-  </div>
-
-  <!-- DAMOS FILO -->
-  <div class="mt-20 border-t border-white/15 pt-12 md:mt-28" data-reveal>
-    <h3 class="font-display text-2xl font-extrabold uppercase tracking-tight md:text-5xl">
-      Damos <span class="text-[#C6FF00]">FILO</span> a tu siguiente nivel.
+  <div class="mt-16 grid grid-cols-1 gap-8 border-t border-white/15 pt-12 md:mt-24 md:grid-cols-12" data-reveal>
+    <h3 class="font-display text-2xl font-extrabold uppercase leading-none tracking-tighter md:col-span-5 md:text-4xl">
+      Por eso en <span class="text-[#C6FF00]">FILO</span> trabajamos con un proceso claro.
     </h3>
+    <p class="text-base text-neutral-300 md:col-span-7 md:text-xl">
+      Primero encontramos qué te hace diferente. Después lo convertimos en una dirección de marca. Y finalmente lo
+      bajamos a decisiones concretas para comunicar, diseñar y crecer con coherencia.
+    </p>
+  </div>
+
+  <div class="mt-12" data-reveal>
+    <p class="mb-4 text-xs font-bold uppercase tracking-[0.4em] text-[#C6FF00]">Eso es lo que te llevás</p>
+    <div class="grid grid-cols-1 border border-white/15 md:grid-cols-3">
+      @for (d of deliverables; track d; let i = $index) {
+        <div class="group border-b border-white/15 p-6 transition-colors duration-500 last:border-b-0 hover:bg-[#C6FF00] md:border-b-0 md:border-r md:p-10 md:last:border-r-0">
+          <span class="font-display text-sm font-bold text-[#C6FF00] transition-colors duration-500 group-hover:text-black">0{{ i + 1 }}</span>
+          <p class="mt-3 font-display text-xl font-extrabold uppercase leading-tight tracking-tight transition-colors duration-500 group-hover:text-black md:text-3xl">{{ d }}</p>
+        </div>
+      }
+    </div>
+    <p class="mt-4 text-sm font-bold uppercase tracking-[0.2em] text-white/60">Todo esto, con acompañamiento personalizado.</p>
+  </div>
+
+  <!-- 2. OFERTA PRINCIPAL -->
+  <div class="mt-20 border-t border-white/15 pt-12 md:mt-28" data-reveal>
+    <h2 class="font-display text-3xl font-extrabold uppercase leading-[0.95] tracking-tighter md:text-7xl">
+      Damos <span class="text-[#C6FF00]">FILO</span> a tu siguiente nivel.
+    </h2>
     <p class="mt-6 max-w-3xl text-base font-bold text-white md:text-xl">
       Estrategia y dirección creativa para conectar lo que ofrecés, lo que decís y cómo te mostrás.
     </p>
     <p class="mt-3 max-w-3xl text-sm text-neutral-400 md:text-lg">
-      Encontramos tu diferencial, construimos tu universo de marca y acompañamos a tu equipo para llevarlo a la práctica.
+      Encontramos tu diferencial, construimos tu universo de marca y te acompañamos a llevarlo a la práctica.
     </p>
   </div>
 
-  <!-- 3 PILARES (acordeón) -->
   <div class="mt-12 border-b border-white/15" (mouseleave)="hoverOut()">
     @for (p of pillars; track p.num; let i = $index) {
       <article
@@ -58,55 +62,56 @@
         <div class="flex items-center gap-4 py-8 md:gap-8 md:py-10">
           <span class="font-display text-3xl font-extrabold md:text-6xl"
             [class.text-stroke-white]="open() !== i" [class.text-stroke-black]="open() === i">{{ p.num }}</span>
-          <h4 class="flex-1 font-display text-xl font-extrabold uppercase leading-none tracking-tighter md:text-5xl">
-            {{ p.title }}
-          </h4>
-          <svg lucidePlus [size]="32" [strokeWidth]="2.5"
-            class="shrink-0 transition-transform duration-500"
+          <h4 class="flex-1 font-display text-xl font-extrabold uppercase leading-none tracking-tighter md:text-5xl">{{ p.title }}</h4>
+          <svg lucidePlus [size]="32" [strokeWidth]="2.5" class="shrink-0 transition-transform duration-500"
             [class.rotate-45]="open() === i"></svg>
         </div>
         <div class="grid transition-[grid-template-rows] duration-500 ease-out"
           [class.grid-rows-[0fr]]="open() !== i" [class.grid-rows-[1fr]]="open() === i">
           <div class="overflow-hidden">
-            <p class="max-w-2xl pb-8 pl-0 text-base md:pb-10 md:pl-[7.5rem] md:text-xl">{{ p.desc }}</p>
+            <div class="max-w-2xl space-y-3 pb-8 text-base md:pb-10 md:pl-[7.5rem] md:text-xl">
+              @for (t of p.paragraphs; track t) {
+                <p>{{ t }}</p>
+              }
+            </div>
           </div>
         </div>
       </article>
     }
   </div>
 
-  <!-- ENTREGABLES + CONTINUIDAD -->
+  <!-- 3. RESULTADO + 4. CONTINUIDAD -->
   <div class="mt-20 grid grid-cols-1 gap-12 md:mt-28 md:grid-cols-2 md:gap-16">
     <div data-reveal>
       <h3 class="font-display text-xl font-extrabold uppercase tracking-tight md:text-3xl">
-        Que tus próximas decisiones tengan un fundamento que las conecte.
+        Para que cada decisión responda a una misma dirección.
       </h3>
       <p class="mt-5 text-neutral-300 md:text-lg">
-        Una marca definida y un criterio compartido para comunicar, diseñar y crecer con coherencia.
+        Te llevás una marca definida y un criterio compartido para comunicar, diseñar y crecer con coherencia y narrativa.
       </p>
       <p class="mt-4 text-sm text-neutral-400 md:text-base">
-        Te llevás briefs de marca, estrategia, lineamientos creativos y una guía para aplicarlos. El alcance y los
-        entregables se acuerdan según lo que tu marca necesita.
+        Según lo que tu proyecto necesite, el proceso puede incluir estrategia de marca, briefs, lineamientos creativos,
+        dirección visual y una guía clara para aplicarlos.
       </p>
     </div>
     <div class="md:border-l md:border-white/15 md:pl-16" data-reveal>
       <h3 class="font-display text-xl font-extrabold uppercase tracking-tight md:text-3xl">
-        El siguiente paso también necesita continuidad.
+        La dirección no termina cuando entregamos la estrategia.
       </h3>
       <p class="mt-5 text-neutral-300 md:text-lg">
-        Después del proyecto, podés seguir contando con nuestra dirección: encuentros semanales para revisar
-        contenidos, campañas y la respuesta de tu audiencia, y decidir qué ajustar.
+        Si necesitás continuidad, podemos seguir acompañando a tu marca con dirección creativa: encuentros periódicos
+        para revisar contenidos, campañas, respuestas de la audiencia y próximas decisiones.
       </p>
     </div>
   </div>
 
-  <!-- CTA -->
+  <!-- 5. CTA FINAL -->
   <div class="mt-20 flex flex-col gap-8 border-t border-white/15 pt-12 md:mt-28 md:flex-row md:items-end md:justify-between" data-reveal>
     <div>
       <h3 class="font-display text-3xl font-extrabold uppercase leading-[0.95] tracking-tighter md:text-6xl">
-        Tu marca tiene potencial.<br /><span class="text-[#C6FF00]">Fijémosle el rumbo juntos.</span>
+        Tu marca tiene potencial.<br /><span class="text-[#C6FF00]">Definamos hacia dónde llevarla.</span>
       </h3>
-      <p class="mt-5 text-neutral-400 md:text-lg">Contanos dónde está tu negocio y qué querés que pase después.</p>
+      <p class="mt-5 text-neutral-400 md:text-lg">Contanos dónde está hoy tu negocio y qué querés que pase después.</p>
     </div>
     <a href="#contacto" (click)="goToContact($event)" data-testid="services-cta"
       class="group flex w-fit shrink-0 items-center gap-4 border-2 border-[#C6FF00] bg-[#C6FF00] px-6 py-4 font-display text-base font-extrabold uppercase tracking-tight text-black transition-colors duration-300 hover:bg-transparent hover:text-[#C6FF00] md:px-8 md:text-xl">

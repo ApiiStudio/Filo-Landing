@@ -1,0 +1,49 @@
+<div data-testid="team-videos">
+    <div class="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+        <p class="font-display text-2xl font-extrabold uppercase tracking-tight md:text-4xl">
+            Quiénes <span class="text-[#C6FF00]">somos</span>
+        </p>
+        <p class="text-xs font-bold uppercase tracking-[0.3em] text-white/50">Tocá un avatar y mirá el video</p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6">
+        @for (m of members; track $index; let i = $index) {
+        <button type="button" (click)="open(m)"
+            class="team-card group relative block aspect-[4/3] overflow-hidden border border-white/15 text-left transition-colors duration-500 hover:border-[#C6FF00]"
+            [attr.aria-label]="'Ver video de ' + m.name">
+            <div class="team-image">
+                <img [src]="m.avatar" [alt]="m.name" loading="lazy" />
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent"></div>
+            <span
+                class="absolute left-4 top-4 border border-[#C6FF00] bg-black px-2 py-1 font-display text-xs font-bold text-[#C6FF00]">0{{
+                i + 1 }}</span>
+            <span
+                class="absolute right-4 top-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#C6FF00] text-black transition-transform duration-500 group-hover:scale-110">
+                <svg lucidePlay [size]="22" [strokeWidth]="2.5" class="fill-black"></svg>
+            </span>
+            <div class="absolute bottom-0 left-0 w-full p-5">
+                <p class="font-display text-2xl font-extrabold uppercase tracking-tight text-white">{{ m.name }}</p>
+                <p class="mt-1 text-[10px] font-bold uppercase tracking-[0.25em] text-[#C6FF00]">{{ m.role }}</p>
+            </div>
+        </button>
+        }
+    </div>
+
+    @if (selected(); as s) {
+    <div class="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-md md:p-10"
+        data-lenis-prevent role="dialog" aria-modal="true" (click)="close()">
+        <div class="relative w-full max-w-5xl" (click)="$event.stopPropagation()">
+            <button type="button" (click)="close()" aria-label="Cerrar"
+                class="absolute -top-12 right-0 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-white transition-colors hover:text-[#C6FF00]">
+                Cerrar <svg lucideX [size]="20" [strokeWidth]="2.5"></svg>
+            </button>
+            <video [src]="s.video" controls autoplay playsinline
+                class="aspect-video w-full border border-white/20 bg-black"></video>
+            <p class="mt-4 font-display text-xl font-extrabold uppercase tracking-tight text-white">
+                {{ s.name }} <span class="text-[#C6FF00]">— {{ s.role }}</span>
+            </p>
+        </div>
+    </div>
+    }
+</div>

@@ -26,21 +26,6 @@
                 Venimos a entender quien sos y que te hace fuerte. Lo ordenamos y transformamos en una marca más clara, coherente y reconocible, para que escales creando comunidad y entendiendo a quienes son parte.
             </p>
         </div>
-
-        <div class="mt-20 grid grid-cols-2 border border-white/15 md:grid-cols-4">
-            @for (s of stats; track s.label; let i = $index) {
-            <div [attr.data-testid]="s.testId"
-                class="manifesto-stat group border-white/15 p-6 transition-colors duration-500 hover:bg-[#C6FF00] md:p-10 [&:not(:last-child)]:border-r [&:nth-child(-n+2)]:max-md:border-b">
-                <p
-                    class="stat-value font-display text-5xl font-extrabold tracking-tighter text-[#C6FF00] transition-colors duration-500 group-hover:text-black md:text-7xl">
-                    0
-                </p>
-                <p
-                    class="mt-3 text-[10px] font-bold uppercase tracking-[0.25em] text-white/60 transition-colors duration-500 group-hover:text-black md:text-xs">
-                    {{ s.label }}
-                </p>
-            </div>
-            }
-        </div>
+        <app-team-videos></app-team-videos>
     </div>
 </section>
